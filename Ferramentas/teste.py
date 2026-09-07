@@ -1,19 +1,27 @@
 import matplotlib.pyplot as plt
+from matplotlib.widgets import Slider
 import numpy as np
 
-# Criando uma matriz com valores de 0 a 9
-data = np.arange(100).reshape(10,10)
+# Criando figura e eixo principal
+fig, ax = plt.subplots()
+plt.subplots_adjust(bottom=0.25)  # espaço para o slider
 
-plt.subplot(1,3,1)
-plt.imshow(data, cmap="gray")
-plt.title("Gray")
+# Dados iniciais
+x = np.linspace(0, 10, 100)
+amplitude_inicial = 50
+linha, = ax.plot(x, amplitude_inicial * np.sin(x))
 
-plt.subplot(1,3,2)
-plt.imshow(data, cmap="viridis")
-plt.title("Viridis")
+# Criando eixo para o slider
+ax_slider = plt.axes([0.25, 0.1, 0.65, 0.03])  # [esquerda, baixo, largura, altura]
+slider = Slider(ax_slider, "Amplitude", 0, 100, valinit=amplitude_inicial)
 
-plt.subplot(1,3,3)
-plt.imshow(data, cmap="hot")
-plt.title("Hot")
+# Função chamada quando o slider muda
+def atualizar(val):
+    amplitude = slider.val
+    linha.set_ydata(amplitude * np.sin(x))
+    fig.canvas.draw_idle()
+
+# Associando função ao slider
+slider.on_changed(atualizar)
 
 plt.show()

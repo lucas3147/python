@@ -1,3 +1,6 @@
+"""
+Mostra a imagem no MatplotLib
+"""
 from bibliotecas import cv2, plt, sns
 import os
 
