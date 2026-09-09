@@ -26,11 +26,11 @@ O `.shape` no OpenCV (via NumPy) é usado para **descobrir as dimensões da imag
 import cv2
 
 # Carregar imagem colorida
-img_color = cv2.imread("imagem.jpg")
+img_color = cv2.imread("../imagem.jpg")
 print(img_color.shape)
 # Saída: (480, 640, 3) → 480px de altura, 640px de largura, 3 canais (BGR)
 
 # Carregar imagem em escala de cinza
-img_gray = cv2.imread("imagem.jpg", cv2.IMREAD_GRAYSCALE)
+img_gray = cv2.imread("../imagem.jpg", cv2.IMREAD_GRAYSCALE)
 print(img_gray.shape)
 # Saída: (480, 640) → 480px de altura, 640px de largura
